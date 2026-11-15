@@ -8,7 +8,7 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: garage
-  VERSION: v2.4.1
+  VERSION: v2.5.0
 
 jobs:
   build-and-push:
@@ -39,6 +39,6 @@ jobs:
           tags: |
             ${{ env.REGISTRY }}/${{ github.actor }}/${{ env.IMAGE_NAME }}:${{ env.VERSION }}
           outputs: |
-            type=image,compression=zstd,force-compression=true
+            type=image,compression=zstd,compression-level=12,force-compression=true
           cache-from: type=gha
           cache-to: type=gha,mode=max
